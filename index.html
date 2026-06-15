@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title> SUS - مستخرج الكوكيز</title>
+    <style>
+        * { box-sizing: border-box; }
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #03060f;
+            overflow-x: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .intro-master-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            pointer-events: none;
+            animation: destroyIntro 0.8s 5s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+        }
+
+        @keyframes destroyIntro {
+            0% { opacity: 1; transform: scale(1); filter: blur(0); visibility: visible; }
+            100% { opacity: 0; transform: scale(1.1); filter: blur(15px); visibility: hidden; display: none; }
+        }
+
+        .zipper-screen-top, .zipper-screen-bottom {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(180deg, #070b19 0%, #02040a 100%);
+            z-index: 100;
+        }
+        .zipper-screen-top {
+            top: 0;
+            border-bottom: 4px solid #00d4ff;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+            animation: openCurtainsVertical 1s 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        }
+        .zipper-screen-bottom {
+            bottom: 0;
+            border-top: 4px solid #00d4ff;
+            box-shadow: 0 -10px 30px rgba(0, 212, 255, 0.2);
+            animation: openCurtainsVerticalBottom 1s 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        }
+        @keyframes openCurtainsVertical {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-105%); opacity: 0; }
+        }
+        @keyframes openCurtainsVerticalBottom {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(105%); opacity: 0; }
+        }
+
+        .zipper-puller {
+            position: absolute;
+            top: 50%;
+            right: -100px;
+            transform: translateY(-50%) rotate(-90deg);
+            width: 60px;
+            height: 80px;
+            background: linear-gradient(135deg, #ffffff 0%, #00d4ff 50%, #0055ff 100%);
+            border-radius: 12px;
+            z-index: 101;
+            box-shadow: 0 0 30px #00d4ff, inset 0 0 10px #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: pullZipLeft 1s 0.5s cubic-bezier(0.6, -0.28, 0.735, 0.045) forwards;
+        }
+        .zipper-puller::after {
+            content: '';
+            width: 25px;
+            height: 45px;
+            border: 5px solid #ffffff;
+            border-radius: 50px;
+            position: absolute;
+            bottom: -30px;
+            box-shadow: 0 0 15px #00d4ff;
+        }
+        @keyframes pullZipLeft {
+            0% { right: -100px; }
+            100% { right: 110%; opacity: 0; }
+        }
+
+        .zipper-teeth {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 20px;
+            background: repeating-linear-gradient(to right, transparent, transparent 10px, #00d4ff 10px, #00d4ff 20px);
+            z-index: 99;
+            opacity: 0.7;
+            animation: fadeTeeth 0.2s 1.5s forwards;
+        }
+        @keyframes fadeTeeth {
+            0% { opacity: 0.7; }
+            100% { opacity: 0; }
+        }
+
+        .epic-flashover {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #ffffff 0%, rgba(0, 212, 255, 0.4) 40%, transparent 70%);
+            z-index: 15;
+            opacity: 0;
+            animation: bigBang 0.5s 1.5s ease-out forwards;
+        }
+        @keyframes bigBang {
+            0% { opacity: 0; transform: scale(0.1); filter: brightness(3); }
+            50% { opacity: 1; transform: scale(1.5); filter: brightness(5); }
+            100% { opacity: 0; transform: scale(2.5); }
+        }
+
+        .text-stage {
+            position: absolute;
+            text-align: center;
+            z-index: 20;
+            opacity: 0;
+            transform: scale(0.9);
+            animation: textReveal 1s 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .welcome-txt {
+            font-size: 24px;
+            color: #c5d3e8;
+            margin: 0;
+            letter-spacing: 4px;
+            text-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+        .gold-brand-sus {
+            font-size: 95px;
+            font-weight: 900;
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #fffcf0 0%, #f1c40f 35%, #b7950b 70%, #fce68a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 10px 0 0 0;
+            display: block;
+            filter: drop-shadow(0 0 20px rgba(241, 196, 15, 0.6));
+        }
+        @keyframes textReveal {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .main-app {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            z-index: 1;
+            animation: showApp 0.8s 5.2s ease-out forwards;
+            overflow-y: auto;
+        }
+        @keyframes showApp {
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .container {
+            background: linear-gradient(135deg, rgba(5, 10, 20, 0.95) 0%, rgba(2, 4, 8, 0.98) 100%);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 24px;
+            padding: 30px 22px;
+            width: 90%;
+            max-width: 450px;
+            margin: 20px auto;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.2), inset 0 0 15px rgba(0, 212, 255, 0.05);
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        p.subtitle {
+            color: #8fa0b5;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .btn-ad {
+            background: linear-gradient(90deg, #00bfff 0%, #0055ff 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 14px;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 12px;
+            transition: 0.2s;
+        }
+        .btn-ad:hover:not(:disabled) { transform: translateY(-2px); }
+        .btn-ad:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .status-box {
+            background: rgba(2, 4, 8, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+        .status-box.success { border-color: #28a745; color: #28a745; }
+        .status-box.error { border-color: #ff4b4b; color: #ff4b4b; }
+        .status-box.warning { border-color: #ffab00; color: #ffab00; }
+
+        textarea, input {
+            width: 100%;
+            background: rgba(2, 4, 8, 0.85);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 12px;
+            color: #00d4ff;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 14px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+        textarea:focus, input:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 12px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-extract {
+            background: linear-gradient(90deg, #00bfff 0%, #0055ff 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 14px;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .btn-extract:disabled {
+            background: #111622;
+            color: #425166;
+            cursor: not-allowed;
+        }
+
+        .results-box {
+            background: rgba(1, 2, 5, 0.85);
+            border: 1px dashed rgba(0, 212, 255, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            color: #8fa0b5;
+            font-size: 13px;
+            text-align: left;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 160px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            font-family: monospace;
+        }
+
+        .footer-text {
+            font-size: 11px;
+            color: #48586e;
+            margin-bottom: 12px;
+        }
+        .footer-text span { color: #00d4ff; }
+
+        .alert-box {
+            background: rgba(2, 4, 8, 0.85);
+            border: 1px solid rgba(255, 171, 0, 0.2);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 11.5px;
+            color: #ffab00;
+            text-align: right;
+        }
+    </style>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script async src="https://adsgram.ai/js/adsgram.js"></script>
+</head>
+<body>
+
+    <div class="intro-master-container">
+        <div class="zipper-teeth"></div>
+        <div class="zipper-puller"></div>
+        <div class="zipper-screen-top"></div>
+        <div class="zipper-screen-bottom"></div>
+        <div class="epic-flashover"></div>
+        <div class="text-stage">
+            <p class="welcome-txt">مرحباً بك في بوت</p>
+            <span class="gold-brand-sus">รยร</span>
+        </div>
+    </div>
+
+    <div class="main-app">
+        <div class="container">
+            <h1>🍪 مستخرج الكوكيز</h1>
+            <p class="subtitle">شاهد الإعلان أولاً ثم استخرج الكوكيز</p>
+
+            <button id="watchAdBtn" class="btn-ad">🎬 مشاهدة إعلان (30 ثانية)</button>
+
+            <div id="statusBox" class="status-box warning">⚠️ يجب مشاهدة الإعلان أولاً</div>
+
+            <textarea id="accounts" rows="4" placeholder="user@example.com:password123&#10;user2@gmail.com:pass456&#10;01012345678:pass789"></textarea>
+
+            <input id="proxy" type="text" placeholder="بروكسي اختياري (مثال: http://user:pass@ip:port)">
+
+            <button id="extractBtn" class="btn-extract" disabled>🔒 شاهد الإعلان أولاً</button>
+
+            <div id="resultBox" class="results-box">✨ النتائج ستظهر هنا...</div>
+
+            <div class="footer-text">v2.0 | إعلانات <span>Adsgram</span> | سيتم إرسال النتيجة إلى البوت</div>
+            <div class="alert-box">⚠️ هذا التطبيق لأغراض تعليمية فقط. تأكد من الالتزام بشروط الخدمة.</div>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+        
+        // ========== إعدادات الإعلان ==========
+        const BLOCK_ID = "35332";
+        let adWatched = false;
+        // =====================================
+        
+        const watchAdBtn = document.getElementById('watchAdBtn');
+        const extractBtn = document.getElementById('extractBtn');
+        const statusBox = document.getElementById('statusBox');
+        const resultBox = document.getElementById('resultBox');
+        const accountsTextarea = document.getElementById('accounts');
+        const proxyInput = document.getElementById('proxy');
+        
+        function showResult(text) {
+            resultBox.innerHTML = text;
+        }
+        
+        function updateStatus(message, type) {
+            statusBox.innerHTML = message;
+            statusBox.className = 'status-box ' + type;
+        }
+        
+        watchAdBtn.addEventListener('click', () => {
+            if (adWatched) {
+                updateStatus('✅ سبق لك مشاهدة الإعلان! يمكنك استخراج الكوكيز', 'success');
+                return;
+            }
+            
+            updateStatus('🎬 جاري تحميل الإعلان...', 'warning');
+            
+            if (typeof window.Adsgram === 'undefined') {
+                updateStatus('❌ خطأ: لم يتم تحميل سكربت الإعلانات. تأكد من اتصال الإنترنت.', 'error');
+                return;
+            }
+            
+            try {
+                const adController = window.Adsgram.init({
+                    blockId: BLOCK_ID,
+                    debug: true,
+                    onReward: () => {
+                        adWatched = true;
+                        updateStatus('✅ تم مشاهدة الإعلان! يمكنك الآن استخراج الكوكيز', 'success');
+                        extractBtn.disabled = false;
+                        extractBtn.innerHTML = '🍪 استخراج الكوكيز';
+                        watchAdBtn.disabled = true;
+                        watchAdBtn.style.opacity = '0.5';
+                    },
+                    onError: (error) => {
+                        updateStatus('❌ خطأ في تحميل الإعلان، حاول مرة أخرى', 'error');
+                        console.error('Adsgram Error:', error);
+                    }
+                });
+                adController.show();
+            } catch(e) {
+                updateStatus('❌ خطأ: ' + e.message, 'error');
+            }
+        });
+        
+        extractBtn.addEventListener('click', () => {
+            if (!adWatched) {
+                showResult('❌ يجب مشاهدة الإعلان أولاً!');
+                return;
+            }
+            
+            const accountsText = accountsTextarea.value;
+            const proxy = proxyInput.value;
+            
+            if (!accountsText.trim()) {
+                showResult('❌ من فضلك أدخل حساب واحد على الأقل');
+                return;
+            }
+            
+            const lines = accountsText.split('\n');
+            const accounts = [];
+            
+            for (let line of lines) {
+                line = line.trim();
+                if (line === '' || line.startsWith('#')) continue;
+                const parts = line.split(':');
+                if (parts.length >= 2) {
+                    accounts.push([parts[0].trim(), parts.slice(1).join(':').trim()]);
+                }
+            }
+            
+            if (accounts.length === 0) {
+                showResult('❌ لم يتم العثور على حسانات صالحة (email:password)');
+                return;
+            }
+            
+            showResult(`🔄 جاري إرسال ${accounts.length} حساب إلى البوت...`);
+            tg.sendData(JSON.stringify({ accounts: accounts, proxy: proxy || null }));
+        });
+        
+        if (tg.initDataUnsafe?.user) {
+            console.log(`مرحباً ${tg.initDataUnsafe.user.first_name}`);
+        }
+    </script>
+</body>
+</html>
